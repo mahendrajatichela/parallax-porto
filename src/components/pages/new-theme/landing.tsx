@@ -26,7 +26,7 @@ export function Landing() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="relative bg-background pt-28 md:pt-40 pb-16">
+    <section id="home" className="relative bg-background pt-28 md:pt-40 pb-16">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         {/* Headline */}
         <motion.h1
@@ -98,11 +98,11 @@ export function Landing() {
           </div>
 
           <div className="flex items-center justify-between px-2 md:px-12 pt-4 font-mono text-[11px] md:text-xs uppercase tracking-widest text-muted-foreground">
-            <a href="#projects" className="flex items-center gap-2 hover:text-primary transition-colors">
+            <a href="#about" className="flex items-center gap-2 hover:text-primary transition-colors">
               <ArrowDown className="h-3.5 w-3.5" />
               {t.landing.letsGo}
             </a>
-            <span>01 / 04</span>
+            <span>01 / 05</span>
           </div>
         </motion.div>
       </div>

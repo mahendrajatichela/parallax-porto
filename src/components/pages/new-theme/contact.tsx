@@ -18,7 +18,7 @@ export function Contact() {
   return (
     <section id="contact" className="bg-background py-24 md:py-32 border-t border-border">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <SectionHeading index="04" label={t.nav.contact} title={t.contact.title} subtitle={t.contact.subtitle} />
+        <SectionHeading index="05" label={t.nav.contact} title={t.contact.title} subtitle={t.contact.subtitle} />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -15,6 +15,13 @@ export interface Translations {
     role: string;
     letsGo: string;
   };
+  about: {
+    title: string;
+    lead: string;
+    bio: string;
+    traits: string[];
+    stats: Array<{ value: string; label: string }>;
+  };
   projects: {
     title: string;
     items: Array<{
@@ -63,6 +70,17 @@ const translations: Record<Language, Translations> = {
     landing: {
       role: "Frontend Developer",
       letsGo: "Let's Go",
+    },
+    about: {
+      title: "About Me",
+      lead: "I turn product ideas into fast, reliable web interfaces.",
+      bio: "Frontend Engineer with 4 years of experience delivering 8+ web applications across fintech, insurance, telecommunication, and other diverse sectors. Proven track record of working across versatile tech stacks, including React, Next.js, Vue.js, and Java, utilizing JavaScript and TypeScript. Detail oriented and naturally curious about emerging technologies, with strong analytical thinking.",
+      traits: ["Detail oriented", "Curious about new tech", "Analytical thinker"],
+      stats: [
+        { value: "4+", label: "Years of experience" },
+        { value: "8+", label: "Web apps delivered" },
+        { value: "3+", label: "Industries: fintech, insurance, telco" },
+      ],
     },
     projects: {
       title: "Featured Projects",
@@ -202,6 +220,17 @@ const translations: Record<Language, Translations> = {
     landing: {
       role: "Frontend Developer",
       letsGo: "Mulai Jelajahi",
+    },
+    about: {
+      title: "Tentang Saya",
+      lead: "Saya mengubah ide produk menjadi antarmuka web yang cepat dan andal.",
+      bio: "Frontend Engineer dengan pengalaman 4 tahun dan telah mengerjakan 8+ aplikasi web di sektor fintech, asuransi, telekomunikasi, dan berbagai sektor lainnya. Terbiasa bekerja dengan beragam tech stack, termasuk React, Next.js, Vue.js, dan Java, menggunakan JavaScript dan TypeScript. Teliti, selalu penasaran dengan teknologi baru, dan memiliki kemampuan berpikir analitis yang kuat.",
+      traits: ["Teliti", "Penasaran dengan teknologi baru", "Berpikir analitis"],
+      stats: [
+        { value: "4+", label: "Tahun pengalaman" },
+        { value: "8+", label: "Aplikasi web dikerjakan" },
+        { value: "3+", label: "Industri: fintech, asuransi, telco" },
+      ],
     },
     projects: {
       title: "Proyek Pilihan",

@@ -98,7 +98,7 @@ export function Projects() {
   return (
     <section id="projects" className="bg-background py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <SectionHeading index="02" label={t.nav.projects} title={t.projects.title} />
+        <SectionHeading index="03" label={t.nav.projects} title={t.projects.title} />
 
         <Accordion defaultValue={[]} className="mt-12 md:mt-16 border-t border-foreground/30">
           {t.projects.items.map((project, index) => (

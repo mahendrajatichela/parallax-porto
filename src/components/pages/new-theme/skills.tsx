@@ -42,7 +42,7 @@ export function Skills() {
   return (
     <section id="skills" className="bg-background py-24 md:py-32 border-t border-border">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <SectionHeading index="03" label={t.nav.skills} title={t.skills.title} subtitle={t.skills.subtitle} />
+        <SectionHeading index="04" label={t.nav.skills} title={t.skills.title} subtitle={t.skills.subtitle} />
 
         <div className="mx-auto max-w-[68rem] mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 border-t border-l border-foreground/30 bg-grid">
           {t.skills.items.map((skill, index) => (

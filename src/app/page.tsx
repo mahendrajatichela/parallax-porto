@@ -12,6 +12,7 @@ import Profile from "../components/pages/profile";
 import StickyCursor from "../components/StickyCursor";
 import { Play } from "../components/pages/play-with-me";
 import { Landing } from "../components/pages/new-theme/landing";
+import { About } from "../components/pages/new-theme/about";
 import { Contact } from "../components/pages/new-theme/contact";
 import { Projects } from "../components/pages/new-theme/projects";
 import { Skills } from "../components/pages/new-theme/skills";
@@ -48,6 +49,7 @@ export default function Home() {
         <SettingsToggle />
         <Header />
         <Landing />
+        <About />
         <Projects />
         <Skills />
         <Contact />
