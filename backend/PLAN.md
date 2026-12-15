@@ -33,7 +33,7 @@ Browser ──► Next.js (:3000) ──rewrite /api/*──► Go API (:8080) �
 - [x] **2. Counter di memori + POST**
   - Belajar: variabel bersama, race condition, `sync.Mutex`, test dengan `httptest`
   - Selesai kalau: `go test -race ./...` lulus; setelah 3× POST, count = 3
-- [ ] **3. Rapikan struktur**: `internal/counter`, `internal/httpapi`, config dari env (`PORT`, `DB_PATH`)
+- [x] **3. Rapikan struktur**: `internal/counter`, `internal/httpapi`, config dari env (`PORT`, `DB_PATH`)
   - Belajar: package, interface `Store`, dependency injection, `os.Getenv`
   - Selesai kalau: perilaku sama seperti langkah 2, kodenya terpisah per tanggung jawab
 - [ ] **4. Simpan ke SQLite** supaya angka tidak hilang saat restart
