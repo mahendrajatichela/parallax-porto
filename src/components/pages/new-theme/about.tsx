@@ -54,7 +54,7 @@ export function About() {
             <p className="font-display text-3xl md:text-5xl font-bold leading-[1.05] tracking-[-0.02em] text-foreground">
               {t.about.lead}
             </p>
-            <p className="mt-8 font-mono text-base md:text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-8 font-mono text-base md:text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
               {t.about.bio}
             </p>
 

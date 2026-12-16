@@ -73,9 +73,9 @@ const translations: Record<Language, Translations> = {
     },
     about: {
       title: "About Me",
-      lead: "I turn product ideas into fast, reliable web interfaces.",
-      bio: "Frontend Engineer with 4 years of experience delivering 8+ web applications across fintech, insurance, telecommunication, and other diverse sectors. Proven track record of working across versatile tech stacks, including React, Next.js, Vue.js, and Java, utilizing JavaScript and TypeScript. Detail oriented and naturally curious about emerging technologies, with strong analytical thinking.",
-      traits: ["Detail oriented", "Curious about new tech", "Analytical thinker"],
+      lead: "I enjoy turning ideas and business needs into web apps that are functional, responsive and easy to use.",
+      bio: "I'm a frontend engineer with about 4 years of experience, and I've built more than 8 web apps across industries, from fintech and insurance to telecommunications. Along the way I've worked with technologies like React, Next.js, Vue.js and Java, writing in JavaScript and TypeScript.\n\nI'm used to picking up new technologies, working through challenges during development, and finding the right solution to ship apps that hold up well.",
+      traits: ["Quick to learn new tech", "Enjoys solving problems", "Cares about quality"],
       stats: [
         { value: "4+", label: "Years of experience" },
         { value: "8+", label: "Web apps delivered" },
@@ -223,9 +223,9 @@ const translations: Record<Language, Translations> = {
     },
     about: {
       title: "Tentang Saya",
-      lead: "Saya mengubah ide produk menjadi antarmuka web yang cepat dan andal.",
-      bio: "Frontend Engineer dengan pengalaman 4 tahun dan telah mengerjakan 8+ aplikasi web di sektor fintech, asuransi, telekomunikasi, dan berbagai sektor lainnya. Terbiasa bekerja dengan beragam tech stack, termasuk React, Next.js, Vue.js, dan Java, menggunakan JavaScript dan TypeScript. Teliti, selalu penasaran dengan teknologi baru, dan memiliki kemampuan berpikir analitis yang kuat.",
-      traits: ["Teliti", "Penasaran dengan teknologi baru", "Berpikir analitis"],
+      lead: "Saya senang mengubah ide dan kebutuhan bisnis menjadi aplikasi web yang fungsional, responsif, dan mudah digunakan.",
+      bio: "Saya adalah Frontend Engineer dengan pengalaman sekitar 4 tahun dalam mengembangkan lebih dari 8 aplikasi web di berbagai industri, mulai dari fintech, asuransi, hingga telekomunikasi. Selama berkarier, saya telah bekerja dengan berbagai teknologi seperti React, Next.js, Vue.js, dan Java, serta menggunakan JavaScript dan TypeScript dalam pengembangan aplikasi.\n\nSaya terbiasa mempelajari teknologi baru, menyelesaikan tantangan dalam pengembangan, dan mencari solusi yang tepat untuk menghasilkan aplikasi yang berkualitas.",
+      traits: ["Terbiasa belajar teknologi baru", "Suka memecahkan masalah", "Peduli kualitas"],
       stats: [
         { value: "4+", label: "Tahun pengalaman" },
         { value: "8+", label: "Aplikasi web dikerjakan" },
