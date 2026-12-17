@@ -11,7 +11,8 @@ import (
 )
 
 func main() {
-	// 1. Baca port dari environment variable PORT, default 8080.
+	// 1. Baca config dari environment variable: PORT (default 8080)
+	//    dan DB_PATH (default views.db).
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
@@ -22,13 +23,14 @@ func main() {
 		dbPath = "views.db"
 	}
 
+	// 2. Buka database SQLite (file dibuat otomatis kalau belum ada).
 	store, err := sqlitestore.Open(context.Background(), dbPath)
 	if err != nil {
 		log.Fatalf("open store: %v", err)
 	}
 	defer store.Close()
 
-	// 3. Buat router berisi semua route API, pakai counter tadi sebagai Store.
+	// 3. Buat router berisi semua route API, pakai SQLite sebagai Store.
 	h := httpapi.NewHandler(store)
 
 	// 4. Nyalakan server dengan router itu.
