@@ -1,9 +1,12 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/mahendrajatichela/parallax-porto/backend/internal/counter"
@@ -27,8 +30,8 @@ func TestPostViews(t *testing.T) {
 
 func TestGetViews(t *testing.T) {
 	c := &counter.Counter{}
-	c.Increment()
-	c.Increment()
+	c.Increment(context.Background())
+	c.Increment(context.Background())
 	h := NewHandler(c)
 
 	// GET dua kali: angkanya harus tetap 2, karena GET hanya membaca.
@@ -58,6 +61,38 @@ func TestUnknownPath(t *testing.T) {
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("status = %d, want %d", rec.Code, http.StatusNotFound)
+	}
+}
+
+// failingStore adalah Store palsu yang selalu gagal, untuk mensimulasikan
+// database yang rusak atau terkunci.
+type failingStore struct{}
+
+var errDatabaseDown = errors.New("disk I/O error at /secret/path/views.db")
+
+func (failingStore) Get(ctx context.Context) (int, error)       { return 0, errDatabaseDown }
+func (failingStore) Increment(ctx context.Context) (int, error) { return 0, errDatabaseDown }
+
+func TestStoreErrorReturns500(t *testing.T) {
+	h := NewHandler(failingStore{})
+
+	for _, method := range []string{http.MethodGet, http.MethodPost} {
+		rec := doRequest(h, method, "/api/views")
+
+		if rec.Code != http.StatusInternalServerError {
+			t.Errorf("%s status = %d, want %d", method, rec.Code, http.StatusInternalServerError)
+		}
+
+		body := rec.Body.String()
+		// Detail error (misalnya path file) tidak boleh bocor ke client.
+		if strings.Contains(body, "secret") {
+			t.Errorf("%s body membocorkan detail error: %q", method, body)
+		}
+		// Tidak boleh ada JSON yang ikut terkirim setelah pesan error
+		// (ini yang terjadi kalau "return" setelah http.Error lupa ditulis).
+		if strings.Contains(body, "count") {
+			t.Errorf("%s body masih berisi JSON setelah error: %q", method, body)
+		}
 	}
 }
 

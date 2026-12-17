@@ -1,12 +1,13 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"os"
 
-	"github.com/mahendrajatichela/parallax-porto/backend/internal/counter"
 	"github.com/mahendrajatichela/parallax-porto/backend/internal/httpapi"
+	"github.com/mahendrajatichela/parallax-porto/backend/internal/sqlitestore"
 )
 
 func main() {
@@ -16,14 +17,22 @@ func main() {
 		port = "8080"
 	}
 
-	// 2. Buat counter (tempat menyimpan jumlah kunjungan).
-	c := &counter.Counter{}
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "views.db"
+	}
+
+	store, err := sqlitestore.Open(context.Background(), dbPath)
+	if err != nil {
+		log.Fatalf("open store: %v", err)
+	}
+	defer store.Close()
 
 	// 3. Buat router berisi semua route API, pakai counter tadi sebagai Store.
-	h := httpapi.NewHandler(c)
+	h := httpapi.NewHandler(store)
 
 	// 4. Nyalakan server dengan router itu.
 	addr := ":" + port
-	log.Printf("server running on http://localhost%s", addr)
+	log.Printf("server running on http://localhost%s (db: %s)", addr, dbPath)
 	log.Fatal(http.ListenAndServe(addr, h))
 }

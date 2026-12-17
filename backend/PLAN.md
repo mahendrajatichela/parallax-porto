@@ -36,7 +36,7 @@ Browser ──► Next.js (:3000) ──rewrite /api/*──► Go API (:8080) �
 - [x] **3. Rapikan struktur**: `internal/counter`, `internal/httpapi`, config dari env (`PORT`, `DB_PATH`)
   - Belajar: package, interface `Store`, dependency injection, `os.Getenv`
   - Selesai kalau: perilaku sama seperti langkah 2, kodenya terpisah per tanggung jawab
-- [ ] **4. Simpan ke SQLite** supaya angka tidak hilang saat restart
+- [x] **4. Simpan ke SQLite** supaya angka tidak hilang saat restart
   - Belajar: `database/sql`, buat tabel saat start, placeholder `?`, `UPDATE … RETURNING`, transaksi
   - Selesai kalau: setelah server di-restart, angkanya tetap
 - [ ] **5. Pengamanan**

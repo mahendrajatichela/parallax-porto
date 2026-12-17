@@ -1,14 +1,15 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"log"
 	"net/http"
 )
 
 type Store interface {
-	Get() int
-	Increment() int
+	Get(ctx context.Context) (int, error)
+	Increment(ctx context.Context) (int, error)
 }
 
 func NewHandler(s Store) http.Handler {
@@ -28,13 +29,25 @@ func writeJSON(w http.ResponseWriter, v any) {
 
 func handleGetViews(s Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, viewResponse{Count: s.Get()})
+		n, err := s.Get(r.Context())
+		if err != nil {
+			log.Printf("Get views : %v", err)
+			http.Error(w, "internal server error", http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, viewResponse{Count: n})
 	}
 }
 
 func handlePostViews(s Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, viewResponse{Count: s.Increment()})
+		n, err := s.Increment(r.Context())
+		if err != nil {
+			log.Printf("Post views : %v", err)
+			http.Error(w, "internal server error", http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, viewResponse{Count: n})
 	}
 }
 
